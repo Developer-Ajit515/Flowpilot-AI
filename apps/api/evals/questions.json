@@ -1,0 +1,67 @@
+{
+  "documents": [
+    {
+      "title": "acme_contract.txt",
+      "text": "Master Services Agreement — Acme Corporation\n\n1. Scope of Work\nThe vendor will deliver a customer analytics dashboard and monthly reporting.\n\n2. Payment Terms\nPayment terms for Acme Corporation are Net 30 from the invoice date. A late fee of 1.5 percent per month applies to overdue balances.\n\n3. Termination\nEither party may terminate this agreement with 60 days written notice. Upon termination, all outstanding invoices become due immediately.\n\n4. Confidentiality\nBoth parties agree to protect confidential information for a period of 3 years."
+    },
+    {
+      "title": "globex_proposal.txt",
+      "text": "Project Proposal — Globex e-commerce replatform\n\nBudget\nThe total project budget is 450000 rupees split across three milestones. Fifty percent is due at kickoff.\n\nTimeline\nDelivery is planned over 12 weeks with weekly demos every Friday.\n\nRefund Policy\nDeposits are non-refundable once discovery has started. Unused retainer hours may be refunded within 30 days of cancellation."
+    },
+    {
+      "title": "hr_policy.txt",
+      "text": "Internal HR Policy\n\nVacation\nEmployees receive 24 days of paid vacation per calendar year plus public holidays.\n\nRemote Work\nEmployees may work remotely up to 3 days per week with manager approval.\n\nEquipment\nA laptop refresh is provided every 36 months."
+    }
+  ],
+  "cases": [
+    {
+      "id": "payment-terms",
+      "question": "What are the payment terms for Acme Corporation?",
+      "expected_document": "acme_contract.txt",
+      "expected_keywords": ["Net 30"],
+      "expect_grounded": true
+    },
+    {
+      "id": "termination",
+      "question": "What is the termination notice period in the Acme contract?",
+      "expected_document": "acme_contract.txt",
+      "expected_keywords": ["60 days"],
+      "expect_grounded": true
+    },
+    {
+      "id": "refund-policy",
+      "question": "What is the refund policy for unused retainer hours?",
+      "expected_document": "globex_proposal.txt",
+      "expected_keywords": ["30 days"],
+      "expect_grounded": true
+    },
+    {
+      "id": "vacation-days",
+      "question": "How many paid vacation days do employees receive per year?",
+      "expected_document": "hr_policy.txt",
+      "expected_keywords": ["24"],
+      "expect_grounded": true
+    },
+    {
+      "id": "project-timeline",
+      "question": "How many weeks is the Globex replatform planned to take?",
+      "expected_document": "globex_proposal.txt",
+      "expected_keywords": ["12"],
+      "expect_grounded": true
+    },
+    {
+      "id": "out-of-scope-hallucination-check",
+      "question": "What is the wingspan of a peregrine falcon?",
+      "expected_document": null,
+      "expected_keywords": [],
+      "expect_grounded": false
+    },
+    {
+      "id": "missing-info-hallucination-check",
+      "question": "What is the annual bonus percentage for sales staff?",
+      "expected_document": null,
+      "expected_keywords": [],
+      "expect_grounded": false
+    }
+  ]
+}
